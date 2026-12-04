@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ext_aze</title>
+  <script src="../ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="glyph" data-icon="crate"></span>
+      <span class="word">ext_aze</span>
+      <span class="flag" data-icon="flagAz" title="Made in Azerbaijan"></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"><span data-icon="moon"></span></button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false"><span data-icon="sliders"></span></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" type="button" data-view="page" aria-selected="true">This page</button>
+    <button role="tab" type="button" data-view="installed" aria-selected="false">Installed</button>
+    <button role="tab" type="button" data-view="history" aria-selected="false">History <span class="count" id="historyCount"></span></button>
+  </nav>
+
+  <main>
+    <section class="view" id="view-page" role="tabpanel">
+      <div id="detected" class="detected"></div>
+
+      <div class="fetch">
+        <div class="fetch-head">
+          <label for="fetchInput">Fetch by link or ID</label>
+          <span class="kbd" title="Focus">/</span>
+        </div>
+        <textarea id="fetchInput" class="field mono" rows="2" spellcheck="false" autocomplete="off"
+          placeholder="Paste store links or 32-letter IDs, one per line"></textarea>
+        <div class="fetch-row">
+          <span class="hint" id="fetchHint">Chrome · Edge · Opera · Firefox</span>
+          <div class="fetch-actions">
+            <button class="icon-btn" id="fetchInspect" type="button" title="Inspect" aria-label="Inspect"><span data-icon="inspect"></span></button>
+            <button class="btn sm" id="fetchCrx" type="button">CRX</button>
+            <button class="btn solid sm" id="fetchZip" type="button"><span data-icon="download"></span>ZIP</button>
+          </div>
+        </div>
+        <ol class="queue" id="queue" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <section class="view" id="view-installed" role="tabpanel" hidden></section>
+    <section class="view" id="view-history" role="tabpanel" hidden></section>
+    <section class="view settings" id="view-settings" role="region" aria-label="Settings" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <span class="mono" id="ver"></span>
+    <button class="link" id="openInspector" type="button">Open inspector</button>
+    <span class="spacer"></span>
+    <span class="made"><span data-icon="flagAz"></span>Made in Azerbaijan</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

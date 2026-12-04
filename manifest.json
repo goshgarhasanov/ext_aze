@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "ext_aze — Extension Downloader & Inspector",
+  "short_name": "ext_aze",
+  "version": "1.0.0",
+  "description": "Download any extension from Chrome, Edge, Opera or Firefox stores as CRX or ZIP, and look inside before you install.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "ext_aze",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "popup/options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["downloads", "storage", "contextMenus", "offscreen", "activeTab"],
+  "optional_permissions": ["management"],
+  "host_permissions": [
+    "https://clients2.google.com/*",
+    "https://clients2.googleusercontent.com/*",
+    "https://*.gvt1.com/*",
+    "https://chromewebstore.google.com/*",
+    "https://chrome.google.com/webstore/*",
+    "https://edge.microsoft.com/*",
+    "https://microsoftedge.microsoft.com/*",
+    "https://*.microsoft.com/*",
+    "https://addons.opera.com/*",
+    "https://*.operacdn.com/*",
+    "https://addons.mozilla.org/*",
+    "https://*.mozilla.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chromewebstore.google.com/*",
+        "https://chrome.google.com/webstore/*",
+        "https://microsoftedge.microsoft.com/addons/*",
+        "https://addons.opera.com/*",
+        "https://addons.mozilla.org/*"
+      ],
+      "js": ["content/store-button.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/stores.js", "lib/icons.js"],
+      "matches": [
+        "https://chromewebstore.google.com/*",
+        "https://chrome.google.com/*",
+        "https://microsoftedge.microsoft.com/*",
+        "https://addons.opera.com/*",
+        "https://addons.mozilla.org/*"
+      ]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+D" }
+    }
+  }
+}

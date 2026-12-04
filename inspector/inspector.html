@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ext_aze Inspector</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <script src="../ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="inspector.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="inspector.html" title="ext_aze Inspector">
+      <span class="glyph" data-icon="crate"></span>
+      <span class="word">ext_aze</span>
+      <span class="slash">/</span>
+      <span class="sub">inspector</span>
+    </a>
+    <form class="omni" id="omni" autocomplete="off">
+      <span data-icon="inspect" class="omni-icon"></span>
+      <input id="omniInput" class="omni-input mono" type="text" spellcheck="false"
+        placeholder="Paste a Chrome, Edge, Opera or Firefox store link, or an extension ID">
+      <button class="btn sm solid" type="submit">Open</button>
+    </form>
+    <div class="top-actions">
+      <label class="btn sm ghost file-btn" title="Open a .crx, .zip or .xpi file">
+        <span data-icon="upload"></span>Open file
+        <input type="file" id="fileInput" accept=".crx,.zip,.xpi,application/zip,application/x-chrome-extension" hidden>
+      </label>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"><span data-icon="moon"></span></button>
+      <span class="flag" data-icon="flagAz" title="Made in Azerbaijan"></span>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="dropzone" id="dropzone" hidden>
+    <div><span data-icon="upload"></span><b>Drop to inspect</b><span>.crx, .zip or .xpi</span></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="inspector.js"></script>
+</body>
+</html>
